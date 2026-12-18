@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ET & IT — One Vendor Solution</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              navy: '#0B1120',
+              slate: '#0F172A',
+              blue: '#2563EB',
+              indigo: '#4F46E5',
+              cyan: '#06B6D4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { font-family: 'Inter', sans-serif; }
+    /* Smooth scrollbars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Custom thin scrollbar for desktop */
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    /* Subtle pulse for typing indicator */
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot:nth-child(1) { animation: dotBounce 1.3s infinite ease-in-out 0s; }
+    .typing-dot:nth-child(2) { animation: dotBounce 1.3s infinite ease-in-out 0.16s; }
+    .typing-dot:nth-child(3) { animation: dotBounce 1.3s infinite ease-in-out 0.32s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.28s ease-out forwards; }
+    /* Mobile Frame Shadow on Desktop */
+    .mobile-frame-shadow {
+      box-shadow: 0 25px 60px -15px rgba(11, 17, 32, 0.55), 0 0 0 10px #0f172a, 0 0 0 12px #334155;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Desktop Top Showcase Bar (hidden on small screens) -->
+  <div class="hidden md:flex items-center justify-between px-6 py-2.5 bg-slate-950 border-b border-slate-800/80 text-slate-300 text-xs">
+    <div class="flex items-center gap-2.5">
+      <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-[11px]">ST</div>
+      <span class="font-semibold text-white tracking-tight">ET & IT — One Vendor</span>
+      <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-medium">24/7 Single-Window Prototype</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-slate-400 mr-1">Preview Mode:</span>
+      <button id="toggleMobileModeBtn" onclick="setLayoutMode('mobile')" class="px-3 py-1 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Mobile Frame
+      </button>
+      <button id="toggleFullModeBtn" onclick="setLayoutMode('full')" class="px-3 py-1 rounded-lg font-medium transition flex items-center gap-1.5 bg-slate-800 text-slate-300 hover:bg-slate-700">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Full Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- Outer Wrapper (centers mobile frame or expands full width) -->
+  <div id="outerWrapper" class="flex-1 flex justify-center md:py-5 md:px-4 transition-all duration-300">
+
+    <!-- App Shell -->
+    <div id="appShell" class="w-full md:max-w-[430px] md:h-[calc(100vh-88px)] md:rounded-[32px] bg-slate-50 flex flex-col overflow-hidden relative md:mobile-frame-shadow transition-all duration-300">
+
+      <!-- App Header -->
+      <header class="bg-brand-navy text-white px-4 py-3 flex items-center justify-between shrink-0 z-20 border-b border-slate-800">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('home')">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+            <svg class="w-4.5 h-4.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold leading-tight tracking-tight">ET & IT</div>
+            <div class="text-[10px] text-blue-300 font-medium tracking-wide uppercase">One Vendor • 24/7 Setup</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="switchView('ai')" class="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 px-2.5 py-1.5 rounded-full transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            AI Advisor
+          </button>
+          <button onclick="switchView('cart')" class="relative p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 transition text-slate-200" aria-label="Booking Cart">
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span id="headerCartBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Desktop Full-Mode Top Tabs (only visible when layoutMode === 'full') -->
+      <nav id="fullModeTabs" class="hidden bg-white border-b border-slate-200 px-6 py-2 flex items-center gap-2 shrink-0">
+        <button data-nav="home" onclick="switchView('home')" class="nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition">Home Launchpad</button>
+        <button data-nav="catalog" onclick="switchView('catalog')" class="nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition">Services Catalog</button>
+        <button data-nav="ai" onclick="switchView('ai')" class="nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          AI Setup Advisor
+        </button>
+        <button data-nav="cart" onclick="switchView('cart')" class="nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          Booking Cart
+          <span id="fullCartBadge" class="hidden px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold">0</span>
+        </button>
+      </nav>
+
+      <!-- Main Scrollable View Container -->
+      <main id="mainContent" class="flex-1 overflow-y-auto thin-scroll bg-slate-50 relative">
+
+        <!-- ==================== VIEW 1: HOME / LAUNCHPAD ==================== -->
+        <section id="view-home" class="p-4 pb-24 space-y-4 animate-fade-up">
+          <!-- Hero Banner -->
+          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-navy via-slate-900 to-indigo-950 text-white p-5 shadow-lg">
+            <div class="absolute -top-10 -right-10 w-36 h-36 bg-blue-500/20 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-8 -left-8 w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl"></div>
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur border border-white/15 text-[11px] font-medium text-blue-200 mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Single-Window Business Launchpad
+              </div>
+              <h1 class="text-xl font-extrabold leading-tight tracking-tight">
+                One Vendor.<br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Everything Your Business Needs.</span>
+              </h1>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed max-w-[300px]">
+                Documentation, Soft Tech, Hard Tech & Office Build — unified under one point of contact with 24/7 SLA support and zero-disruption setup.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <button onclick="switchView('ai')" class="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-blue-600/30 transition active:scale-[0.98]">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+                  Talk to AI Setup Advisor
+                </button>
+                <button onclick="switchView('catalog')" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+                  Browse Services
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Bundle Banner (Shown only when items in cart) -->
+          <div id="homeActiveBundle" class="hidden rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/80 p-3.5 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm" id="homeBundleCount">0</div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Active Setup Bundle</div>
+                <div class="text-[11px] text-slate-600" id="homeBundleSubtitle">Ready for single-window booking</div>
+              </div>
+            </div>
+            <button onclick="switchView('cart')" class="text-xs font-bold text-blue-700 bg-white border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition">Review →</button>
+          </div>
+
+          <!-- Three Core Pillars -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="text-sm font-bold text-slate-900">Core Service Pillars</h2>
+              <button onclick="switchView('catalog')" class="text-[11px] font-semibold text-blue-600 hover:underline">View All</button>
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+              <!-- Pillar 1 -->
+              <div onclick="openCatalogFilter('Documentation')" class="cursor-pointer bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow transition flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-slate-900">Documentation & Legal</h3>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">6 Services</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5 truncate">CA, Lawyer, Pvt Ltd/LLP, GST, Licensing & Trademarks</p>
+                </div>
+              </div>
+              <!-- Pillar 2 -->
+              <div onclick="openCatalogFilter('Soft Tech')" class="cursor-pointer bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow transition flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-slate-900">Soft Tech (Digital & Software)</h3>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">5 Services</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5 truncate">Websites, E-commerce Apps, CRM, SEO & Branding</p>
+                </div>
+              </div>
+              <!-- Pillar 3 -->
+              <div onclick="openCatalogFilter('Hard Tech')" class="cursor-pointer bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow transition flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-slate-900">Hard Tech & Infrastructure</h3>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">5 Services</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5 truncate">CCTV, Biometrics, Intercom, VC Rooms & Laptops</p>
+                </div>
+              </div>
+              <!-- Office Build Add-on -->
+              <div onclick="openCatalogFilter('Office Build')" class="cursor-pointer bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm hover:border-emerald-300 hover:shadow transition flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><line x1="9" y1="9" x2="9" y2="9.01"/><line x1="9" y1="12" x2="9" y2="12.01"/><line x1="9" y1="15" x2="9" y2="15.01"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-slate-900">Office Build & Facility</h3>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">3 Add-ons</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5 truncate">Lift/Elevator, AC/HVAC & Fire Safety Compliance</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- One-Vendor Advantage -->
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 mb-2.5">The One-Vendor Advantage</h2>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm">
+                <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Single Contact</div>
+                <p class="text-[10px] text-slate-500 mt-0.5">No juggling 10 different vendors or bills.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm">
+                <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="text-xs font-bold text-slate-900">24/7 SLA Support</div>
+                <p class="text-[10px] text-slate-500 mt-0.5">Round-the-clock escalation & maintenance.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm">
+                <div class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Faster Turnaround</div>
+                <p class="text-[10px] text-slate-500 mt-0.5">Parallel execution cuts launch time by 45%.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm">
+                <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Zero-Disruption</div>
+                <p class="text-[10px] text-slate-500 mt-0.5">Seamless legal-to-hardware integration.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: SERVICES CATALOG ==================== -->
+        <section id="view-catalog" class="hidden p-4 pb-24 space-y-3.5 animate-fade-up">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Services Catalog</h2>
+            <p class="text-[11px] text-slate-500">Select services to build your single-window setup bundle.</p>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="catalogSearch" type="text" oninput="renderCatalog()" placeholder="Search CCTV, Pvt Ltd, Website, AC, CRM..." class="w-full pl-9 pr-3 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition" />
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="catalogFilterTabs">
+            <button data-cat="All" onclick="setCatalogCategory('All')" class="cat-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-brand-navy text-white transition">All</button>
+            <button data-cat="Documentation" onclick="setCatalogCategory('Documentation')" class="cat-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Documentation</button>
+            <button data-cat="Soft Tech" onclick="setCatalogCategory('Soft Tech')" class="cat-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Soft Tech</button>
+            <button data-cat="Hard Tech" onclick="setCatalogCategory('Hard Tech')" class="cat-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Hard Tech</button>
+            <button data-cat="Office Build" onclick="setCatalogCategory('Office Build')" class="cat-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Office Build</button>
+          </div>
+
+          <!-- Service List -->
+          <div id="catalogList" class="grid grid-cols-1 gap-2.5"></div>
+        </section>
+
+        <!-- ==================== VIEW 3: SMART AI CHATBOT ADVISOR ==================== -->
+        <section id="view-ai" class="hidden flex flex-col h-full">
+          <!-- AI Subheader -->
+          <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  AI Business Setup Architect
+                  <span id="aiModeBadge" class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-100">GEMINI</span>
+                </div>
+                <div class="text-[10px] text-emerald-600 font-medium flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Online • English, Hinglish & Bengali
+                </div>
+              </div>
+            </div>
+            <button onclick="resetChat()" class="text-[10px] font-semibold text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 transition">Reset Chat</button>
+          </div>
+
+          <!-- Context-Aware Dynamic Quick Prompts Strip -->
+          <div id="quickPromptsStrip" class="px-3 py-2 bg-slate-50 border-b border-slate-200/80 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0"></div>
+
+          <!-- Chat Messages Area -->
+          <div id="chatMessages" class="flex-1 overflow-y-auto thin-scroll p-4 space-y-3 bg-slate-50"></div>
+
+          <!-- Chat Input Bar (above bottom nav) -->
+          <div class="p-3 bg-white border-t border-slate-200 shrink-0">
+            <form onsubmit="handleChatSubmit(event)" class="flex items-end gap-2">
+              <textarea id="chatInput" rows="1" placeholder="Describe your business idea or office plan..." onkeydown="handleChatKeydown(event)" class="flex-1 resize-none max-h-24 text-xs bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"></textarea>
+              <button id="chatSendBtn" type="submit" class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white flex items-center justify-center shrink-0 shadow transition active:scale-95 disabled:opacity-50">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: BOOKING CART & MY BOOKINGS ==================== -->
+        <section id="view-cart" class="hidden p-4 pb-24 space-y-4 animate-fade-up">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Single-Window Booking</h2>
+              <p class="text-[11px] text-slate-500">One contract • One timeline • 24/7 SLA</p>
+            </div>
+            <button id="clearCartBtn" onclick="clearCart()" class="hidden text-[11px] font-semibold text-rose-600 hover:underline">Clear All</button>
+          </div>
+
+          <!-- Cart Items Container -->
+          <div id="cartContent" class="space-y-3"></div>
+
+          <!-- Booking Form (shown when cart has items) -->
+          <div id="bookingFormWrapper" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-slate-900">Execution Priority</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">24/7 Support SLA Included</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="prioStandardBtn" onclick="setPriority('Standard')" class="p-2.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition">
+                <div class="text-xs font-bold text-blue-900">Standard</div>
+                <div class="text-[10px] text-blue-700">Normal phased schedule</div>
+              </button>
+              <button type="button" id="prioExpressBtn" onclick="setPriority('Express')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-left transition hover:border-slate-300">
+                <div class="text-xs font-bold text-slate-900">Express Fast-Track</div>
+                <div class="text-[10px] text-slate-500">Dedicated parallel team</div>
+              </button>
+            </div>
+
+            <form id="bookingForm" onsubmit="submitBooking(event)" class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Company / Idea Name *</label>
+                <input required id="bfCompany" type="text" placeholder="e.g., NovaCart Retail Pvt Ltd" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:bg-white" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Contact Person *</label>
+                  <input required id="bfName" type="text" placeholder="Your full name" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">City / Location *</label>
+                  <input required id="bfCity" type="text" value="Kolkata" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:bg-white" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Phone or Email *</label>
+                <input required id="bfContact" type="text" placeholder="+91 98XXXXXXXX / you@company.com" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:bg-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Preferred Launch Timeline</label>
+                <select id="bfTimeline" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:bg-white">
+                  <option>Within 2 Weeks (Urgent)</option>
+                  <option selected>Within 30 Days</option>
+                  <option>1–2 Months</option>
+                  <option>Flexible / Planning Stage</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full mt-2 bg-gradient-to-r from-brand-navy via-blue-700 to-indigo-700 hover:opacity-95 text-white font-bold text-xs py-3 rounded-xl shadow-lg transition active:scale-[0.98]">
+                Confirm One-Vendor Booking →
+              </button>
+            </form>
+          </div>
+
+          <!-- Confirmation Banner Container (after booking) -->
+          <div id="bookingConfirmation" class="hidden"></div>
+
+          <!-- My Bookings History -->
+          <div id="myBookingsSection" class="pt-2 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              My Bookings
+            </h3>
+            <div id="myBookingsList" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Mobile Bottom Navigation Bar -->
+      <nav id="bottomNav" class="bg-white border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shrink-0 z-20">
+        <button data-nav="home" onclick="switchView('home')" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="text-[10px] font-semibold">Home</span>
+        </button>
+        <button data-nav="catalog" onclick="switchView('catalog')" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span class="text-[10px] font-semibold">Services</span>
+        </button>
+        <button data-nav="ai" onclick="switchView('ai')" class="bottom-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition">
+          <div class="relative">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 border border-white"></span>
+          </div>
+          <span class="text-[10px] font-semibold">AI Advisor</span>
+        </button>
+        <button data-nav="cart" onclick="switchView('cart')" class="bottom-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition">
+          <div class="relative">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span id="bottomCartBadge" class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+          </div>
+          <span class="text-[10px] font-semibold">Booking</span>
+        </button>
+      </nav>
+
+      <!-- Toast Notification (replaces alert()) -->
+      <div id="toast" class="pointer-events-none fixed md:absolute bottom-16 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-xl opacity-0 transition-opacity duration-200 z-50 whitespace-nowrap"></div>
+
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // =========================================================
+    // 1. SERVICE CATALOG DATA
+    // =========================================================
+    const SERVICES = [
+      // Documentation & Legal
+      { id: 'doc-reg', pillar: 'Documentation', name: 'Company Registration (Pvt Ltd / LLP / OPC)', desc: 'End-to-end incorporation, DSC, DIN, MOA/AOA & COI certificate.', turnaround: '5–7 Days', price: 11999, icon: '🏛️' },
+      { id: 'doc-ca', pillar: 'Documentation', name: 'CA & Accounting Services', desc: 'Bookkeeping, ROC filings, audits, balance sheets & tax advisory.', turnaround: 'Ongoing', price: 4999, icon: '📊' },
+      { id: 'doc-lawyer', pillar: 'Documentation', name: 'Lawyer & Legal Advisory', desc: 'Founders agreements, NDAs, vendor contracts & legal compliance.', turnaround: '2–4 Days', price: 5999, icon: '⚖️' },
+      { id: 'doc-gst', pillar: 'Documentation', name: 'GST & Tax Compliance', desc: 'GST registration, monthly/quarterly returns & MSME/Udyam setup.', turnaround: '3–5 Days', price: 2499, icon: '🧾' },
+      { id: 'doc-tm', pillar: 'Documentation', name: 'Licensing & Trademark', desc: 'Brand trademark filing, trade license, FSSAI & shop act permits.', turnaround: '3–7 Days', price: 6999, icon: '™️' },
+      { id: 'doc-kit', pillar: 'Documentation', name: 'Startup Documentation Kit', desc: 'Complete launch dossier, pitch-ready compliance & HR policies.', turnaround: '4–6 Days', price: 7999, icon: '📁' },
+
+      // Soft Tech
+      { id: 'soft-web', pillar: 'Soft Tech', name: 'Website Development', desc: 'Responsive, fast, SEO-ready corporate or landing websites.', turnaround: '7–14 Days', price: 14999, icon: '🌐' },
+      { id: 'soft-ecom', pillar: 'Soft Tech', name: 'E-commerce Mobile App', desc: 'Android/iOS shopping apps with payment gateway & order tracking.', turnaround: '3–5 Weeks', price: 49999, icon: '📱' },
+      { id: 'soft-crm', pillar: 'Soft Tech', name: 'Custom Software & CRM', desc: 'Lead pipelines, billing automation, dashboards & internal tools.', turnaround: '2–4 Weeks', price: 34999, icon: '⚙️' },
+      { id: 'soft-dm', pillar: 'Soft Tech', name: 'Digital Marketing & SEO', desc: 'Google/Meta ads, local SEO, social media & lead generation.', turnaround: 'Ongoing', price: 12000, icon: '📈' },
+      { id: 'soft-brand', pillar: 'Soft Tech', name: 'Branding & Digital Services', desc: 'Logo, brand guidelines, UI/UX kits & corporate identity collateral.', turnaround: '5–8 Days', price: 8999, icon: '🎨' },
+
+      // Hard Tech
+      { id: 'hard-cctv', pillar: 'Hard Tech', name: 'CCTV Surveillance', desc: 'HD/IP cameras, NVR storage & mobile remote monitoring setup.', turnaround: '2–3 Days', price: 18500, icon: '📹' },
+      { id: 'hard-bio', pillar: 'Hard Tech', name: 'Biometric Access Control', desc: 'Fingerprint/face attendance & smart door access systems.', turnaround: '1–2 Days', price: 9500, icon: '🔐' },
+      { id: 'hard-intercom', pillar: 'Hard Tech', name: 'Intercom Systems', desc: 'IP/EPABX office intercom & internal voice routing.', turnaround: '1–2 Days', price: 11000, icon: '☎️' },
+      { id: 'hard-vc', pillar: 'Hard Tech', name: 'Projectors & VC Control', desc: 'Boardroom displays, conference cams, mics & room controllers.', turnaround: '2–4 Days', price: 38000, icon: '📽️' },
+      { id: 'hard-laptops', pillar: 'Hard Tech', name: 'Laptops & Desktops Procurement', desc: 'Business-grade systems pre-configured with enterprise security.', turnaround: '3–5 Days', price: 42000, icon: '💻' },
+
+      // Office Build / Facility
+      { id: 'fac-lift', pillar: 'Office Build', name: 'Lift / Elevator Services', desc: 'Commercial lift installation, modernization & AMC support.', turnaround: 'Custom', price: 250000, icon: '🛗' },
+      { id: 'fac-ac', pillar: 'Office Build', name: 'AC / HVAC Services', desc: 'Split, cassette & VRV/VRF cooling design, installation & AMC.', turnaround: '3–7 Days', price: 45000, icon: '❄️' },
+      { id: 'fac-fire', pillar: 'Office Build', name: 'Fire Safety & Compliance', desc: 'Extinguishers, sprinklers, alarms, hydrants & fire NOC support.', turnaround: '4–10 Days', price: 22000, icon: '🧯' }
+    ];
+
+    const formatINR = (num) => '₹' + Number(num || 0).toLocaleString('en-IN');
+
+    const PILLAR_STYLES = {
+      'Documentation': { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' },
+      'Soft Tech': { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200' },
+      'Hard Tech': { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200' },
+      'Office Build': { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' }
+    };
+
+    // =========================================================
+    // 2. APPLICATION STATE
+    // =========================================================
+    let state = {
+      view: 'home',
+      layoutMode: 'mobile', // 'mobile' | 'full'
+      catalogCategory: 'All',
+      cart: [], // array of service IDs
+      priority: 'Standard',
+      bookings: JSON.parse(localStorage.getItem('ste_ov_bookings') || '[]'),
+      chatHistory: [], // Gemini contents format: { role, parts: [{ text }] }
+      recentlySuggestedIds: [],
+      lastIntent: null,
+      lastReplies: {},
+      aiMode: 'gemini' // 'gemini' | 'local'
+    };
+
+    // =========================================================
+    // 3. INITIALIZATION & NAVIGATION
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateNavUI();
+      renderCatalog();
+      renderCart();
+      renderBookings();
+      updateCartBadges();
+      initChatGreeting();
+    });
+
+    function setLayoutMode(mode) {
+      state.layoutMode = mode;
+      const shell = document.getElementById('appShell');
+      const outer = document.getElementById('outerWrapper');
+      const bottomNav = document.getElementById('bottomNav');
+      const fullTabs = document.getElementById('fullModeTabs');
+      const btnM = document.getElementById('toggleMobileModeBtn');
+      const btnF = document.getElementById('toggleFullModeBtn');
+
+      if (mode === 'full') {
+        shell.classList.remove('md:max-w-[430px]', 'md:rounded-[32px]', 'md:mobile-frame-shadow');
+        shell.classList.add('md:max-w-6xl', 'md:rounded-2xl', 'md:shadow-2xl', 'md:border', 'md:border-slate-800');
+        bottomNav.classList.add('md:hidden');
+        fullTabs.classList.remove('hidden');
+        fullTabs.classList.add('md:flex');
+        btnF.className = 'px-3 py-1 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white';
+        btnM.className = 'px-3 py-1 rounded-lg font-medium transition flex items-center gap-1.5 bg-slate-800 text-slate-300 hover:bg-slate-700';
+      } else {
+        shell.classList.add('md:max-w-[430px]', 'md:rounded-[32px]', 'md:mobile-frame-shadow');
+        shell.classList.remove('md:max-w-6xl', 'md:rounded-2xl', 'md:shadow-2xl', 'md:border', 'md:border-slate-800');
+        bottomNav.classList.remove('md:hidden');
+        fullTabs.classList.add('hidden');
+        fullTabs.classList.remove('md:flex');
+        btnM.className = 'px-3 py-1 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white';
+        btnF.className = 'px-3 py-1 rounded-lg font-medium transition flex items-center gap-1.5 bg-slate-800 text-slate-300 hover:bg-slate-700';
+      }
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      ['home', 'catalog', 'ai', 'cart'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+      const main = document.getElementById('mainContent');
+      if (viewName === 'ai') {
+        main.classList.remove('overflow-y-auto');
+        main.classList.add('overflow-hidden');
+        setTimeout(() => scrollChatToBottom(), 50);
+      } else {
+        main.classList.add('overflow-y-auto');
+        main.classList.remove('overflow-hidden');
+        main.scrollTop = 0;
+      }
+      if (viewName === 'cart') renderCart();
+      updateNavUI();
+    }
+
+    function updateNavUI() {
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === state.view;
+        btn.classList.toggle('text-blue-600', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.dataset.nav === state.view;
+        if (active) {
+          btn.className = 'nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition bg-blue-50 text-blue-700 flex items-center gap-1.5';
+        } else {
+          btn.className = 'nav-pill px-4 py-1.5 rounded-lg text-sm font-semibold transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5';
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // =========================================================
+    // 4. CATALOG RENDERING & CART TOGGLES
+    // =========================================================
+    function openCatalogFilter(cat) {
+      setCatalogCategory(cat);
+      switchView('catalog');
+    }
+
+    function setCatalogCategory(cat) {
+      state.catalogCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        const active = tab.dataset.cat === cat;
+        tab.className = active
+          ? 'cat-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-brand-navy text-white transition'
+          : 'cat-tab shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('catalogSearch')?.value || '').toLowerCase().trim();
+      const filtered = SERVICES.filter(s => {
+        const matchCat = state.catalogCategory === 'All' || s.pillar === state.catalogCategory;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.pillar.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const list = document.getElementById('catalogList');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">No services found matching "${q}".</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(s => {
+        const added = state.cart.includes(s.id);
+        const st = PILLAR_STYLES[s.pillar] || PILLAR_STYLES['Soft Tech'];
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex flex-col gap-2.5">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl ${st.bg} border ${st.border} flex items-center justify-center text-lg shrink-0">${s.icon}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${st.bg} ${st.text}">${s.pillar}</span>
+                  <span class="text-[10px] font-medium text-slate-400">⏱ ${s.turnaround}</span>
+                </div>
+                <h3 class="text-xs font-bold text-slate-900 mt-1">${s.name}</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${s.desc}</p>
+              </div>
+            </div>
+            <button onclick="toggleService('${s.id}')" class="w-full py-2 rounded-xl text-xs font-bold transition ${added ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-900 text-white hover:bg-blue-600'}">
+              ${added ? 'Added to Bundle ✓' : '+ Add to Bundle'}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleService(id, silent = false) {
+      const idx = state.cart.indexOf(id);
+      if (idx === -1) {
+        state.cart.push(id);
+        if (!silent) showToast('Added to your One-Vendor bundle');
+      } else {
+        state.cart.splice(idx, 1);
+        if (!silent) showToast('Removed from bundle');
+      }
+      updateCartBadges();
+      renderCatalog();
+      syncChatAddButtons();
+      if (state.view === 'cart') renderCart();
+    }
+
+    function addMultipleServices(ids) {
+      let addedCount = 0;
+      ids.forEach(id => {
+        if (SERVICES.some(s => s.id === id) && !state.cart.includes(id)) {
+          state.cart.push(id);
+          addedCount++;
+        }
+      });
+      updateCartBadges();
+      renderCatalog();
+      syncChatAddButtons();
+      if (state.view === 'cart') renderCart();
+      showToast(addedCount > 0 ? `Added ${addedCount} recommended services!` : 'All recommended services already in bundle ✓');
+    }
+
+    function clearCart() {
+      state.cart = [];
+      updateCartBadges();
+      renderCatalog();
+      renderCart();
+      syncChatAddButtons();
+      showToast('Bundle cleared');
+    }
+
+    function updateCartBadges() {
+      const count = state.cart.length;
+      ['headerCartBadge', 'bottomCartBadge', 'fullCartBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = count;
+        el.classList.toggle('hidden', count === 0);
+      });
+      const homeBundle = document.getElementById('homeActiveBundle');
+      if (homeBundle) {
+        homeBundle.classList.toggle('hidden', count === 0);
+        document.getElementById('homeBundleCount').textContent = count;
+        document.getElementById('homeBundleSubtitle').textContent = `${count} service${count > 1 ? 's' : ''} ready for single-window booking`;
+      }
+    }
+
+    // =========================================================
+    // 5. BOOKING CART & PHASED ROADMAP
+    // =========================================================
+    function setPriority(p) {
+      state.priority = p;
+      const std = document.getElementById('prioStandardBtn');
+      const exp = document.getElementById('prioExpressBtn');
+      if (p === 'Standard') {
+        std.className = 'p-2.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition';
+        exp.className = 'p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-left transition hover:border-slate-300';
+      } else {
+        exp.className = 'p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-left transition';
+        std.className = 'p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-left transition hover:border-slate-300';
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartContent');
+      const formWrap = document.getElementById('bookingFormWrapper');
+      const clearBtn = document.getElementById('clearCartBtn');
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center space-y-2.5">
+            <div class="text-3xl">📦</div>
+            <div class="text-xs font-bold text-slate-800">Your setup bundle is empty</div>
+            <p class="text-[11px] text-slate-500">Add services manually or let our AI Setup Advisor build a tailored One-Vendor bundle for you.</p>
+            <div class="flex justify-center gap-2 pt-1">
+              <button onclick="switchView('ai')" class="bg-indigo-600 text-white text-[11px] font-bold px-3.5 py-2 rounded-xl hover:bg-indigo-700 transition">Ask AI Advisor</button>
+              <button onclick="switchView('catalog')" class="bg-slate-100 text-slate-700 text-[11px] font-bold px-3.5 py-2 rounded-xl hover:bg-slate-200 transition">Browse Catalog</button>
+            </div>
+          </div>`;
+        formWrap.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      formWrap.classList.remove('hidden');
+
+      const pillars = ['Documentation', 'Soft Tech', 'Hard Tech', 'Office Build'];
+      let html = '';
+      pillars.forEach(p => {
+        const items = state.cart.map(id => SERVICES.find(s => s.id === id)).filter(s => s && s.pillar === p);
+        if (!items.length) return;
+        const st = PILLAR_STYLES[p];
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2 ${st.bg} border-b ${st.border} flex items-center justify-between">
+              <span class="text-[11px] font-bold ${st.text}">${p}</span>
+              <span class="text-[10px] font-semibold ${st.text}">${items.length} selected</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${items.map(s => `
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-base">${s.icon}</span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-slate-900 truncate">${s.name}</div>
+                      <div class="text-[10px] text-slate-400">Turnaround: ${s.turnaround}</div>
+                    </div>
+                  </div>
+                  <button onclick="toggleService('${s.id}')" class="text-slate-400 hover:text-rose-500 p-1 transition" title="Remove">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const refId = `STE-OV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const booking = {
+        refId,
+        company: document.getElementById('bfCompany').value.trim(),
+        name: document.getElementById('bfName').value.trim(),
+        city: document.getElementById('bfCity').value.trim(),
+        contact: document.getElementById('bfContact').value.trim(),
+        timeline: document.getElementById('bfTimeline').value,
+        priority: state.priority,
+        services: state.cart.map(id => SERVICES.find(s => s.id === id)).filter(Boolean),
+        createdAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+
+      state.bookings.unshift(booking);
+      localStorage.setItem('ste_ov_bookings', JSON.stringify(state.bookings));
+      state.cart = [];
+      updateCartBadges();
+      renderCatalog();
+      renderCart();
+      renderBookings();
+      syncChatAddButtons();
+      document.getElementById('bookingForm').reset();
+
+      const conf = document.getElementById('bookingConfirmation');
+      conf.classList.remove('hidden');
+      conf.innerHTML = `
+        <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-4 shadow-lg space-y-3 animate-fade-up">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Single-Window Confirmed</div>
+              <div class="text-base font-extrabold mt-0.5">${refId}</div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-sm">✓</div>
+          </div>
+          <p class="text-[11px] text-emerald-50">Thank you, <strong>${booking.name}</strong>! Your dedicated ET & IT project manager for <strong>${booking.company}</strong> (${booking.city}) will reach out within 2 hours.</p>
+          <div class="bg-white/10 rounded-xl p-3 space-y-1.5 text-[11px]">
+            <div class="font-bold text-white mb-1">Phased Execution Roadmap:</div>
+            <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-amber-400 text-slate-900 font-bold text-[9px] flex items-center justify-center">1</span> Phase 1: Documentation & Legal Kickoff</div>
+            <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-blue-400 text-slate-900 font-bold text-[9px] flex items-center justify-center">2</span> Phase 2: Soft Tech Build & Brand Launch</div>
+            <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-indigo-300 text-slate-900 font-bold text-[9px] flex items-center justify-center">3</span> Phase 3: Hard Tech / Facility & Go-Live</div>
+          </div>
+        </div>`;
+      showToast(`Booking ${refId} Confirmed!`);
+    }
+
+    function renderBookings() {
+      const list = document.getElementById('myBookingsList');
+      if (!state.bookings.length) {
+        list.innerHTML = `<div class="text-[11px] text-slate-400 bg-white rounded-xl border border-slate-200 p-3 text-center">No bookings yet. Your confirmed single-window requests will appear here.</div>`;
+        return;
+      }
+      list.innerHTML = state.bookings.map(b => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-blue-700">${b.refId}</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${b.priority}</span>
+          </div>
+          <div class="text-xs font-bold text-slate-900">${b.company} • <span class="font-medium text-slate-500">${b.city}</span></div>
+          <div class="text-[10px] text-slate-500">${b.services.length} services • ${b.timeline} • Booked ${b.createdAt}</div>
+        </div>`).join('');
+    }
+
+    // =========================================================
+    // 6. SMART AI CHATBOT ADVISOR (GEMINI API POWERED)
+    // =========================================================
+    // 6. SMART AI CHATBOT ADVISOR (GEMINI + INTENT-AWARE FALLBACK)
+    // =========================================================
+    function buildDynamicSystemPrompt() {
+      const catalogText = SERVICES.map(
+        s => `- ${s.id}: ${s.name} | Category: ${s.pillar} | Price: ${formatINR(s.price)} | Turnaround: ${s.turnaround} | ${s.desc}`
+      ).join('\n');
+
+      const cartNames = state.cart.length
+        ? state.cart.map(id => {
+            const s = SERVICES.find(x => x.id === id);
+            return s ? `${s.id} (${s.name})` : id;
+          }).join(', ')
+        : 'Empty';
+
+      return `You are the **ET & IT — One Vendor AI Business Setup Architect**, a genuinely smart, helpful, executive startup & office-infrastructure advisor.
+
+ET & IT provides a single-window "One Vendor. Everything Your Business Needs." solution across Documentation, Soft Tech, Hard Tech, and Office Build with 24/7 SLA support.
+
+EXACT SERVICE CATALOG:
+${catalogText}
+
+LIVE USER CONTEXT:
+- Services ALREADY in user's bundle/cart: ${cartNames}
+- Recently suggested service IDs (avoid blindly repeating unless asked): ${state.recentlySuggestedIds.join(', ') || 'None'}
+
+CRITICAL RESPONSE RULES:
+1. Answer the user's exact question naturally and intelligently (greetings, specific legal/GST/tech/hardware questions, pricing estimates, timelines, follow-ups, or full startup plans).
+2. Match the user's language naturally (English, Hinglish, or Bengali).
+3. Use exact prices and turnaround times from the catalog when discussing cost/time.
+4. DO NOT repeat already-added services or spam recommendations on greetings / pure Q&A.
+5. You MUST respond with a STRICT JSON object matching this exact schema (no extra text outside JSON):
+{
+  "reply": "Your natural, helpful, markdown-formatted answer here.",
+  "recommendedIds": ["id1", "id2"]
+}
+Only include valid IDs from the catalog above in recommendedIds, or return [] if no new services should be pushed right now.`;
+    }
+
+    function setAiModeBadge(mode) {
+      state.aiMode = mode;
+      const badge = document.getElementById('aiModeBadge');
+      if (!badge) return;
+      if (mode === 'local') {
+        badge.textContent = 'SMART LOCAL';
+        badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+      } else {
+        badge.textContent = 'GEMINI';
+        badge.className = 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-100';
+      }
+    }
+
+    function renderQuickPrompts(prompts) {
+      const strip = document.getElementById('quickPromptsStrip');
+      if (!strip) return;
+      const defaultPrompts = [
+        'I am launching a D2C e-commerce startup',
+        'Setting up a 30-seat corporate office',
+        'How much does Pvt Ltd + GST cost?',
+        'What is in my cart right now?'
+      ];
+      const list = (prompts && prompts.length) ? prompts : defaultPrompts;
+      strip.innerHTML = list.map(p => `
+        <button onclick="sendQuickPrompt('${p.replace(/'/g, "\\'")}')" class="shrink-0 text-[11px] font-medium bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-700 px-3 py-1.5 rounded-full transition shadow-sm">
+          ${p}
+        </button>`).join('');
+    }
+
+    function initChatGreeting() {
+      const chat = document.getElementById('chatMessages');
+      chat.innerHTML = '';
+      setAiModeBadge('gemini');
+      renderQuickPrompts();
+      appendMessageBubble('ai',
+        `Hi! I'm your **ET & IT AI Setup Architect**. Ask me anything about company registration, GST, websites/apps, CCTV, office HVAC, pricing, or tell me what business you're launching.\n\n*Chat in English, Hinglish, or বাংলা — I remember our full conversation and your live cart!*`
+      );
+    }
+
+    function resetChat() {
+      state.chatHistory = [];
+      state.recentlySuggestedIds = [];
+      state.lastIntent = null;
+      state.lastReplies = {};
+      initChatGreeting();
+      showToast('Fresh conversation started');
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('chatInput').value = text;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function handleChatKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleChatSubmit(e);
+      }
+    }
+
+    function scrollChatToBottom() {
+      const chat = document.getElementById('chatMessages');
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function formatMarkdownLight(text) {
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function appendMessageBubble(role, rawText, recs = []) {
+      const chat = document.getElementById('chatMessages');
+      const wrap = document.createElement('div');
+      wrap.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} animate-fade-up`;
+
+      if (role === 'user') {
+        wrap.innerHTML = `
+          <div class="max-w-[85%] bg-gradient-to-br from-blue-600 to-indigo-600 text-white text-xs px-3.5 py-2.5 rounded-2xl rounded-tr-sm shadow-sm leading-relaxed">
+            ${formatMarkdownLight(rawText)}
+          </div>`;
+      } else {
+        const recIds = recs.map(r => r.id).filter(id => SERVICES.some(s => s.id === id));
+        const recsHtml = recIds.length ? `
+          <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wide text-indigo-600">Suggested Services</span>
+              <span class="text-[10px] text-slate-400">${recIds.length} item${recIds.length > 1 ? 's' : ''}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${recs.map(r => {
+                const s = SERVICES.find(item => item.id === r.id);
+                if (!s) return '';
+                const added = state.cart.includes(s.id);
+                return `
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex items-center gap-2">
+                      <span class="text-base shrink-0">${s.icon}</span>
+                      <div class="min-w-0">
+                        <div class="text-[11px] font-bold text-slate-900 truncate">${s.name}</div>
+                        <div class="text-[10px] text-slate-500 leading-tight">${formatINR(s.price)} • ${r.reason || s.turnaround}</div>
+                      </div>
+                    </div>
+                    <button data-chat-svc="${s.id}" onclick="toggleService('${s.id}')" class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${added ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-900 text-white hover:bg-blue-600'}">
+                      ${added ? 'Added ✓' : '+ Add'}
+                    </button>
+                  </div>`;
+              }).join('')}
+            </div>
+            ${recIds.length > 1 ? `
+              <button onclick='addMultipleServices(${JSON.stringify(recIds)})' class="w-full py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-95 text-white text-[11px] font-bold shadow transition">
+                Add All to Bundle (${recIds.length})
+              </button>` : ''}
+          </div>` : '';
+
+        wrap.innerHTML = `
+          <div class="max-w-[92%] bg-white border border-slate-200/90 text-slate-800 text-xs px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm leading-relaxed">
+            ${formatMarkdownLight(rawText)}
+            ${recsHtml}
+          </div>`;
+      }
+      chat.appendChild(wrap);
+      scrollChatToBottom();
+    }
+
+    function syncChatAddButtons() {
+      document.querySelectorAll('[data-chat-svc]').forEach(btn => {
+        const id = btn.dataset.chatSvc;
+        const added = state.cart.includes(id);
+        btn.textContent = added ? 'Added ✓' : '+ Add';
+        btn.className = `shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${added ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-900 text-white hover:bg-blue-600'}`;
+      });
+    }
+
+    function showTypingIndicator() {
+      const chat = document.getElementById('chatMessages');
+      const el = document.createElement('div');
+      el.id = 'typingIndicator';
+      el.className = 'flex justify-start animate-fade-up';
+      el.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5 shadow-sm">
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+        </div>`;
+      chat.appendChild(el);
+      scrollChatToBottom();
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('typingIndicator');
+      if (el) el.remove();
+    }
+
+    // Parse structured JSON response from Gemini safely
+    function parseAiStructuredResponse(rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        if (parsed && typeof parsed.reply === 'string') {
+          const ids = Array.isArray(parsed.recommendedIds) ? parsed.recommendedIds : [];
+          return {
+            cleanText: parsed.reply,
+            recs: ids.filter(id => SERVICES.some(s => s.id === id)).map(id => ({ id }))
+          };
+        }
+      } catch (_) {}
+      // Fallback if model returned plain text or wrapped JSON
+      const jsonMatch = rawText.match(/\{[\s\S]*"reply"[\s\S]*\}/);
+      if (jsonMatch) {
+        try {
+          const parsed = JSON.parse(jsonMatch[0]);
+          const ids = Array.isArray(parsed.recommendedIds) ? parsed.recommendedIds : [];
+          return {
+            cleanText: parsed.reply || rawText,
+            recs: ids.filter(id => SERVICES.some(s => s.id === id)).map(id => ({ id }))
+          };
+        } catch (_) {}
+      }
+      return { cleanText: rawText, recs: [] };
+    }
+
+    // Pick contextual quick-reply chips based on discussed intent
+    function getContextualChips(intent) {
+      const map = {
+        greeting: ['I want to register a Pvt Ltd company', 'Setting up a 30-seat office', 'Launching a D2C brand'],
+        legal: ['Estimate Pvt Ltd + GST cost', 'Now plan my business website', 'What is in my cart?'],
+        soft_tech: ['How long does an app take?', 'Add CCTV & biometrics too', 'Estimate my bundle total'],
+        hard_tech: ['Do I need fire safety NOC?', 'Add AC / HVAC services', 'Check my cart & timeline'],
+        office_infra: ['Add CCTV & biometric access', 'What is in my cart right now?', 'Book my setup bundle'],
+        pricing: ['How do I confirm my booking?', 'Add GST & company registration', 'Talk about office hardware'],
+        cart: ['Clear my cart', 'How fast can you launch?', 'Add digital marketing'],
+        industry: ['Estimate total bundle cost', 'Show me Documentation only', 'Book this setup bundle']
+      };
+      return map[intent] || ['How much does Pvt Ltd + GST cost?', 'Plan my office IT & CCTV', 'What is in my cart?'];
+    }
+
+    // Smart, Intent-Aware Local Fallback Engine (Zero Repetition)
+    function localSmartFallback(query) {
+      const q = query.toLowerCase().trim();
+      const filterFresh = (ids) => {
+        const notInCart = ids.filter(id => !state.cart.includes(id));
+        const notRecent = notInCart.filter(id => !state.recentlySuggestedIds.includes(id));
+        return (notRecent.length ? notRecent : notInCart).slice(0, 4);
+      };
+
+      const hasAny = (words) => words.some(w => q.includes(w));
+
+      // 1. Greetings / Small Talk
+      if (/^(hi|hello|hey|hii|helo|namaste|nomoshkar|good (morning|afternoon|evening)|how are you|sup|yo)\b/i.test(q) && q.split(/\s+/).length <= 5) {
+        const greetings = [
+          `Hello! 👋 Great to meet you. What kind of business or office are you planning to launch or upgrade today?`,
+          `Hey there! I can help you with **company registration, GST, websites/apps, CCTV, biometrics, AC, or fire safety** — all under one vendor. What's on your mind?`,
+          `Hi! Tell me a little about your project (e.g., startup idea, office size, or a specific question) and I'll give you an exact answer.`
+        ];
+        const idx = (state.lastReplies.greeting || 0) % greetings.length;
+        state.lastReplies.greeting = idx + 1;
+        state.lastIntent = 'greeting';
+        return { cleanText: greetings[idx], recs: [], intent: 'greeting' };
+      }
+
+      // 2. Cart / Bundle Review
+      if (hasAny(['cart', 'bundle', 'selected', 'in my list', 'next step', 'checkout', 'book now', 'my booking'])) {
+        state.lastIntent = 'cart';
+        if (!state.cart.length) {
+          return {
+            cleanText: `Your bundle is currently **empty**. Tell me what you need (like company registration, website, or office CCTV) and I'll help you add the right services.`,
+            recs: [],
+            intent: 'cart'
+          };
+        }
+        const items = state.cart.map(id => SERVICES.find(s => s.id === id)).filter(Boolean);
+        const total = items.reduce((sum, s) => sum + s.price, 0);
+        const listStr = items.map(s => `• **${s.name}** (${formatINR(s.price)})`).join('\n');
+        return {
+          cleanText: `Here's what's currently in your **One-Vendor Bundle** (${items.length} services):\n${listStr}\n\n**Estimated Total:** ${formatINR(total)}\nReady to lock it in? Tap the **Booking** tab below to confirm your single-window launch!`,
+          recs: [],
+          intent: 'cart'
+        };
+      }
+
+      // 3. Pricing / Budget / Cost / Timeline Questions
+      if (hasAny(['price', 'cost', 'budget', 'how much', 'kitna', 'koto', 'estimate', 'charges', 'fees', 'timeline', 'how long'])) {
+        state.lastIntent = 'pricing';
+        const matched = SERVICES.filter(s =>
+          (q.includes('gst') && s.id === 'doc-gst') ||
+          ((q.includes('pvt') || q.includes('llp') || q.includes('company') || q.includes('reg')) && s.id === 'doc-reg') ||
+          ((q.includes('web') || q.includes('site')) && s.id === 'soft-web') ||
+          ((q.includes('app') || q.includes('ecom')) && s.id === 'soft-ecom') ||
+          (q.includes('crm') && s.id === 'soft-crm') ||
+          (q.includes('cctv') && s.id === 'hard-cctv') ||
+          ((q.includes('bio') || q.includes('attendance')) && s.id === 'hard-bio') ||
+          ((q.includes('ac') || q.includes('hvac')) && s.id === 'fac-ac') ||
+          (q.includes('fire') && s.id === 'fac-fire')
+        );
+        if (matched.length) {
+          const total = matched.reduce((sum, s) => sum + s.price, 0);
+          const lines = matched.map(s => `• **${s.name}** — ${formatINR(s.price)} (${s.turnaround})`).join('\n');
+          return {
+            cleanText: `Here is the exact estimate from our catalog:\n${lines}\n\n**Combined Estimate:** ${formatINR(total)} *(single contract, 24/7 SLA included)*.`,
+            recs: filterFresh(matched.map(s => s.id)).map(id => ({ id })),
+            intent: 'pricing'
+          };
+        }
+        if (state.cart.length) {
+          const items = state.cart.map(id => SERVICES.find(s => s.id === id)).filter(Boolean);
+          const total = items.reduce((sum, s) => sum + s.price, 0);
+          return {
+            cleanText: `Your current bundle of **${items.length} services** has an estimated total of **${formatINR(total)}**. Most Documentation & Hard Tech tasks finish in **2–7 days**, while Soft Tech builds take **1–4 weeks** in parallel.`,
+            recs: [],
+            intent: 'pricing'
+          };
+        }
+        return {
+          cleanText: `Here's a quick pricing snapshot across our 4 pillars:\n• **Documentation:** ₹2,499 – ₹11,999 (3–7 days)\n• **Soft Tech:** ₹8,999 – ₹49,999 (1–5 weeks)\n• **Hard Tech:** ₹9,500 – ₹42,000 (1–5 days)\n• **Office Build:** ₹22,000 – ₹45,000+ (3–10 days)\n\nAsk me about any specific service for an exact quote!`,
+          recs: [],
+          intent: 'pricing'
+        };
+      }
+
+      // 4. Industry-Specific Blueprints
+      if (hasAny(['clinic', 'hospital', 'doctor', 'medical', 'dental'])) {
+        state.lastIntent = 'industry';
+        const ids = filterFresh(['doc-tm', 'doc-gst', 'soft-web', 'hard-cctv', 'fac-fire']);
+        return {
+          cleanText: `For a **clinic or healthcare center**, compliance, patient trust, and premises safety come first. We'll handle licensing, appointment website, CCTV, and fire compliance under one roof.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'industry'
+        };
+      }
+      if (hasAny(['cafe', 'restaurant', 'bakery', 'food', 'cloud kitchen'])) {
+        state.lastIntent = 'industry';
+        const ids = filterFresh(['doc-tm', 'doc-gst', 'soft-brand', 'soft-dm', 'hard-cctv', 'fac-fire']);
+        return {
+          cleanText: `Launching a **cafe or restaurant**? You'll need FSSAI/trade licensing, GST, local SEO/Instagram branding, kitchen & dining CCTV, and fire safety. We bundle all of these with zero vendor juggling.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'industry'
+        };
+      }
+      if (hasAny(['school', 'coaching', 'institute', 'college', 'tuition'])) {
+        state.lastIntent = 'industry';
+        const ids = filterFresh(['doc-reg', 'soft-web', 'soft-crm', 'hard-cctv', 'hard-bio', 'fac-fire']);
+        return {
+          cleanText: `For a **school or coaching institute**, we combine registration, an admissions website, student/fee CRM, campus CCTV, biometric attendance, and fire safety on a single timeline.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'industry'
+        };
+      }
+      if (hasAny(['e-commerce', 'ecommerce', 'd2c', 'online store', 'shopify', 'amazon'])) {
+        state.lastIntent = 'industry';
+        const ids = filterFresh(['doc-reg', 'doc-gst', 'doc-tm', 'soft-ecom', 'soft-dm']);
+        return {
+          cleanText: `For a **D2C e-commerce brand**, start with Pvt Ltd/LLP incorporation, GST, trademark protection, a mobile shopping app with payment gateway, and performance marketing.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'industry'
+        };
+      }
+      if (hasAny(['office', 'seat', 'corporate', 'startup', 'it company', 'workspace'])) {
+        state.lastIntent = 'industry';
+        const ids = filterFresh(['hard-laptops', 'hard-cctv', 'hard-bio', 'hard-vc', 'fac-ac', 'fac-fire']);
+        return {
+          cleanText: `Setting up a **corporate office** is seamless with One Vendor. We synchronize workstation procurement, CCTV, biometrics, boardroom VC, AC/HVAC, and fire safety so your team moves in without delays.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'industry'
+        };
+      }
+
+      // 5. Documentation & Legal (English / Hinglish / Bengali)
+      if (hasAny(['company', 'pvt', 'llp', 'opc', 'gst', 'ca', 'lawyer', 'legal', 'trademark', 'license', 'licence', 'registration', 'incorporat', 'kholna', 'document', 'udyam', 'msme', 'fssai'])) {
+        state.lastIntent = 'legal';
+        const ids = filterFresh(['doc-reg', 'doc-gst', 'doc-ca', 'doc-tm', 'doc-lawyer']);
+        return {
+          cleanText: `In India, setting up legally typically follows 3 fast steps:\n1. **Incorporation** (Pvt Ltd / LLP / OPC) — 5–7 days\n2. **GST & Udyam/MSME Registration** — 3–5 days\n3. **Trademark / Trade License & CA setup** — Ongoing compliance\n\nET & IT handles all filings, DSC/DIN, and legal drafting through a single advisor.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'legal'
+        };
+      }
+
+      // 6. Soft Tech
+      if (hasAny(['website', 'web', 'site', 'app', 'mobile app', 'crm', 'software', 'seo', 'marketing', 'brand', 'logo', 'digital', 'chai'])) {
+        state.lastIntent = 'soft_tech';
+        const ids = filterFresh(['soft-web', 'soft-ecom', 'soft-crm', 'soft-dm', 'soft-brand']);
+        return {
+          cleanText: `Here's how to pick the right **Soft Tech** stack:\n• **Landing / Corporate Website (₹14,999):** Best for trust, leads & SEO (7–14 days).\n• **E-commerce Mobile App (₹49,999):** Best for repeat D2C sales with built-in payments.\n• **Custom CRM (₹34,999):** Best if you're tracking leads, billing & teams.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'soft_tech'
+        };
+      }
+
+      // 7. Hard Tech
+      if (hasAny(['cctv', 'camera', 'lagana', 'biometric', 'attendance', 'intercom', 'projector', 'vc', 'conference', 'laptop', 'desktop', 'computer', 'hardware'])) {
+        state.lastIntent = 'hard_tech';
+        const ids = filterFresh(['hard-cctv', 'hard-bio', 'hard-intercom', 'hard-vc', 'hard-laptops']);
+        return {
+          cleanText: `For **office hardware & security**, most businesses start with:\n• **CCTV (4–8 IP cameras):** Covers entry, reception & workspace with mobile viewing.\n• **Biometric Access:** Tracks attendance & locks server/cabin doors.\n• **Laptops / VC Rooms:** Pre-configured before day one.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'hard_tech'
+        };
+      }
+
+      // 8. Office Infra / Facility
+      if (hasAny(['ac', 'hvac', 'cooling', 'lift', 'elevator', 'fire', 'safety', 'noc', 'extinguisher', 'infra', 'build'])) {
+        state.lastIntent = 'office_infra';
+        const ids = filterFresh(['fac-ac', 'fac-fire', 'fac-lift']);
+        return {
+          cleanText: `For **Office Infrastructure & Facility Build**, our engineers handle commercial AC/HVAC sizing, Fire Safety equipment & NOC support, and lift/elevator installation or AMC — all coordinated with your IT team.`,
+          recs: ids.map(id => ({ id })),
+          intent: 'office_infra'
+        };
+      }
+
+      // 9. Unclear / Off-topic — clarify using the user's actual words
+      const shortSnippet = query.length > 45 ? query.slice(0, 45) + '…' : query;
+      return {
+        cleanText: `I want to make sure I answer **"${shortSnippet}"** accurately! Could you clarify if you're asking about:\n• **Legal / Registration** (Pvt Ltd, GST, licenses)\n• **Soft Tech** (website, app, CRM, marketing)\n• **Hard Tech / Office Infra** (CCTV, laptops, AC, fire safety)\n• **Pricing or your current bundle**`,
+        recs: [],
+        intent: 'general'
+      };
+    }
+
+    async function callGeminiWithBackoff(payload, retries = 2, delay = 900) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      for (let i = 0; i <= retries; i++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          if (i === retries) throw err;
+          await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+        }
+      }
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const btn = document.getElementById('chatSendBtn');
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      input.value = '';
+      btn.disabled = true;
+      appendMessageBubble('user', userText);
+      showTypingIndicator();
+
+      state.chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+
+      try {
+        const payload = {
+          contents: state.chatHistory,
+          systemInstruction: { parts: [{ text: buildDynamicSystemPrompt() }] },
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                reply: { type: 'STRING' },
+                recommendedIds: {
+                  type: 'ARRAY',
+                  items: { type: 'STRING' }
+                }
+              },
+              required: ['reply', 'recommendedIds']
+            }
+          }
+        };
+
+        const result = await callGeminiWithBackoff(payload);
+        const aiRaw = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        removeTypingIndicator();
+
+        if (!aiRaw) throw new Error('Empty AI response');
+
+        setAiModeBadge('gemini');
+        state.chatHistory.push({ role: 'model', parts: [{ text: aiRaw }] });
+
+        const { cleanText, recs } = parseAiStructuredResponse(aiRaw);
+        recs.forEach(r => {
+          if (!state.recentlySuggestedIds.includes(r.id)) state.recentlySuggestedIds.push(r.id);
+        });
+        appendMessageBubble('ai', cleanText, recs);
+        renderQuickPrompts(getContextualChips(recs.length ? 'industry' : 'general'));
+      } catch (err) {
+        removeTypingIndicator();
+        setAiModeBadge('local');
+        const fallback = localSmartFallback(userText);
+        fallback.recs.forEach(r => {
+          if (!state.recentlySuggestedIds.includes(r.id)) state.recentlySuggestedIds.push(r.id);
+        });
+        state.chatHistory.push({
+          role: 'model',
+          parts: [{ text: JSON.stringify({ reply: fallback.cleanText, recommendedIds: fallback.recs.map(r => r.id) }) }]
+        });
+        appendMessageBubble('ai', fallback.cleanText, fallback.recs);
+        renderQuickPrompts(getContextualChips(fallback.intent));
+      } finally {
+        btn.disabled = false;
+        input.focus();
+      }
+    }
+  </script>
+</body>
+</html>
