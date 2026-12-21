@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ET &amp; IT — One-Vendor OS | Unified Business Launch Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Marked.js for crisp markdown rendering inside AI chat bubbles -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070D19',
+              900: '#0B132B',
+              800: '#131F40',
+              700: '#1C2D5A',
+            },
+            brandBlue: '#2563EB',
+            brandEmerald: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F4F7FB;
+      color: #0F172A;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Markdown styles inside AI messages */
+    .ai-prose h1, .ai-prose h2, .ai-prose h3, .ai-prose h4 {
+      font-weight: 700;
+      color: #0B132B;
+      margin-top: 0.65rem;
+      margin-bottom: 0.3rem;
+    }
+    .ai-prose p {
+      margin-bottom: 0.45rem;
+      line-height: 1.5;
+    }
+    .ai-prose ul, .ai-prose ol {
+      padding-left: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .ai-prose ul { list-style-type: disc; }
+    .ai-prose ol { list-style-type: decimal; }
+    .ai-prose li { margin-bottom: 0.2rem; }
+    .ai-prose strong { color: #0B132B; font-weight: 600; }
+    .ai-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.5rem 0;
+      font-size: 0.72rem;
+      display: block;
+      overflow-x: auto;
+    }
+    .ai-prose th, .ai-prose td {
+      border: 1px solid #E2E8F0;
+      padding: 0.4rem 0.5rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .ai-prose th {
+      background-color: #0B132B;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .ai-prose tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+    /* Typing indicator animation */
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot {
+      animation: bounceDot 1.3s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    /* Active nav highlight */
+    .nav-active {
+      background-color: #2563EB;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 14px -3px rgba(37, 99, 235, 0.45);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Drawer slide-up transition */
+    @keyframes slideUpDrawer {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .drawer-animate {
+      animation: slideUpDrawer 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur border-b border-white/10 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition">
+            <span class="font-extrabold text-white text-sm tracking-tight">ET</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-base sm:text-lg tracking-tight leading-none">ET &amp; IT</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 hidden sm:inline">One-Vendor OS</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-tight mt-0.5">etnit.in • 24/7 Business OS</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center bg-navy-800/80 p-1 rounded-xl border border-white/10 gap-0.5">
+          <a href="#home" data-route="home" class="nav-link px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <i data-lucide="home" class="w-3.5 h-3.5"></i> Home
+          </a>
+          <a href="#documentation" data-route="documentation" class="nav-link px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Documentation
+          </a>
+          <a href="#softtech" data-route="softtech" class="nav-link px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <i data-lucide="code-2" class="w-3.5 h-3.5"></i> SoftTech
+          </a>
+          <a href="#hardtech" data-route="hardtech" class="nav-link px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i> HardTech
+          </a>
+          <a href="#catalog" data-route="catalog" class="nav-link px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i> Catalog
+          </a>
+        </nav>
+
+        <!-- Live Bundle Cart Button -->
+        <div class="flex items-center gap-2">
+          <a href="#bundle" class="relative inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl shadow-md shadow-emerald-500/25 transition">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">My Bundle</span>
+            <span id="header-bundle-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold bg-navy-900 text-emerald-300 rounded-full">0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Scrollable Navigation Bar -->
+      <div class="flex lg:hidden items-center gap-1.5 pb-3 overflow-x-auto no-scrollbar">
+        <a href="#home" data-route="home" class="mnav-link shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-navy-800/70 transition">Home</a>
+        <a href="#documentation" data-route="documentation" class="mnav-link shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-navy-800/70 transition">Documentation</a>
+        <a href="#softtech" data-route="softtech" class="mnav-link shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-navy-800/70 transition">SoftTech</a>
+        <a href="#hardtech" data-route="hardtech" class="mnav-link shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-navy-800/70 transition">HardTech</a>
+        <a href="#catalog" data-route="catalog" class="mnav-link shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-navy-800/70 transition">Catalog</a>
+        <a href="#bundle" data-route="bundle" class="mnav-link shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-navy-800/70 transition">Bundle</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN MULTIPAGE ROUTER CONTAINER ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24">
+
+    <!-- ==================== PAGE 1: HOME (#home) ==================== -->
+    <section id="page-home" class="page-view space-y-10">
+
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-6 sm:p-10 lg:p-12 shadow-2xl border border-white/10">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-600/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-blue-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Unified Business Launch Platform for India
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Launch your business with <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">One Vendor.</span> Zero chaos.
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed">
+              Legal compliance, software, hardware, and office setup under one roof with 24/7 AI support. Stop juggling 10 fragmented agencies—ask our sticky AI Consultant for a tailored INR budget &amp; timeline anytime.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="openAIChatWithPrompt()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-blue-600/30 transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Ask AI • Budget &amp; Time
+              </button>
+              <a href="#catalog" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-xl border border-white/15 transition">
+                <i data-lucide="layers" class="w-4 h-4"></i> Explore Service Catalog
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 pt-3 text-xs text-slate-400">
+              <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> 24/7 Single-Contract Support</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Kolkata &amp; Pan-India Fulfillment</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Transparent INR Pricing</span>
+            </div>
+          </div>
+
+          <!-- Status Quo vs One-Vendor OS -->
+          <div class="lg:col-span-5">
+            <div class="bg-navy-950/70 backdrop-blur border border-white/10 rounded-2xl p-5 space-y-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Why One-Vendor Wins</h3>
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                  <div class="flex items-center gap-2 text-rose-300 font-semibold text-xs mb-1">
+                    <i data-lucide="x-circle" class="w-4 h-4"></i> Status Quo: Multiple Vendors
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">Siloed legal, IT, and facility contracts. Founder guesswork, execution delays, and split liability across disconnected teams.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                  <div class="flex items-center gap-2 text-emerald-300 font-semibold text-xs mb-1">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> ET &amp; IT One-Vendor OS
+                  </div>
+                  <p class="text-xs text-slate-200 leading-relaxed">Single roof for Documentation, SoftTech &amp; HardTech. AI-guided discovery, itemized INR estimates, and 24/7 single-point accountability.</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+                <div>
+                  <div class="text-lg font-extrabold text-white">3</div>
+                  <div class="text-[10px] text-slate-400">Core Pillars</div>
+                </div>
+                <div>
+                  <div class="text-lg font-extrabold text-emerald-400">1</div>
+                  <div class="text-[10px] text-slate-400">Unified Vendor</div>
+                </div>
+                <div>
+                  <div class="text-lg font-extrabold text-blue-400">24/7</div>
+                  <div class="text-[10px] text-slate-400">AI + Human Desk</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Workflow -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">How It Works — 4-Step Workflow</h2>
+          <span class="text-xs font-medium text-blue-600 hidden sm:inline">End-to-End Turnkey Execution</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-xs flex items-center justify-center shrink-0">01</span>
+            <div>
+              <h3 class="font-bold text-sm text-navy-900">AI Consultation</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Share your business vision &amp; office size with our sticky AI agent.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">02</span>
+            <div>
+              <h3 class="font-bold text-sm text-navy-900">Smart Matching</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Get a tailored bundle with INR budget &amp; timeline across 3 pillars.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">03</span>
+            <div>
+              <h3 class="font-bold text-sm text-navy-900">One-Click Booking</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Approve your bundle and lock execution under one contract.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0">04</span>
+            <div>
+              <h3 class="font-bold text-sm text-navy-900">Rapid Fulfillment</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Fast delivery tracked by your 24/7 Account Manager.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Pillars Overview Cards (Linking to Dedicated Pages) -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy-900 tracking-tight">Explore Our Three Pillars</h2>
+            <p class="text-sm text-slate-500">Click any pillar to open its dedicated page with detailed services, INR pricing &amp; timelines.</p>
+          </div>
+          <a href="#catalog" class="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1">
+            Browse full catalog <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Pillar 01 -->
+          <div class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl transition p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100/70 px-2.5 py-1 rounded-full">Pillar 01</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900">Documentation &amp; Compliance</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">Verified CAs &amp; Lawyers handling incorporation, tax, and ongoing regulatory filings.</p>
+              <ul class="space-y-2 text-sm text-slate-700">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Company Incorporation (Pvt Ltd / LLP)</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> GST, MSME/Udyam &amp; Filings</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Dedicated CA &amp; Lawyer Access</li>
+              </ul>
+            </div>
+            <a href="#documentation" class="mt-6 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+              Open Documentation Page <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Pillar 02 -->
+          <div class="group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-xl transition p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <i data-lucide="code-2" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100/70 px-2.5 py-1 rounded-full">Pillar 02</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900">SoftTech Digital Services</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">Modern digital stack engineered for rapid growth and customer retention.</p>
+              <ul class="space-y-2 text-sm text-slate-700">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Custom Website Development</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Software, ERP &amp; CRM Systems</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> E-Commerce Apps &amp; Digital Marketing</li>
+              </ul>
+            </div>
+            <a href="#softtech" class="mt-6 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+              Open SoftTech Page <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Pillar 03 -->
+          <div class="group bg-white rounded-2xl border border-slate-200 hover:border-emerald-400 shadow-sm hover:shadow-xl transition p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/70 px-2.5 py-1 rounded-full">Pillar 03</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy-900">HardTech &amp; Infrastructure</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">Complete physical office IT hardware, security tech, and facility build-out.</p>
+              <ul class="space-y-2 text-sm text-slate-700">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Laptops, Desktops &amp; Workstations</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> CCTV, Biometrics, Intercom, AC Control</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Lifts, AC Servicing &amp; Fire Safety</li>
+              </ul>
+            </div>
+            <a href="#hardtech" class="mt-6 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+              Open HardTech Page <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Audience Segments (Open Sticky AI Chatbot Pre-filled) -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-navy-900 tracking-tight">Who We Serve</h2>
+          <p class="text-sm text-slate-500">Select your profile to launch our sticky AI Consultant with a tailored INR budget &amp; timeline prompt.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <button onclick="openAIChatWithPrompt('I am an early-stage startup founder in India planning a turnkey Pvt Ltd company launch for a 5-person team. I need company registration, GST, a modern business website, and 5 laptops. Please recommend a One-Vendor OS bundle with itemized INR budget and timeline.')" class="text-left bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-lg transition p-6">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center mb-3">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Early-Stage Startups</h3>
+            <p class="text-xs text-slate-500 mt-1">Turnkey company launch: Docs, Web &amp; Laptops for faster time-to-market.</p>
+            <div class="mt-4 text-xs font-semibold text-blue-600 inline-flex items-center gap-1">
+              Ask AI for estimate <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </button>
+
+          <button onclick="openAIChatWithPrompt('We are a growing D2C e-commerce SME needing an integrated digital stack: GST/compliance updates, Android/iOS mobile app, CRM, and digital marketing campaigns. Give us an itemized tentative budget in INR and timeline.')" class="text-left bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition p-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-3">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">E-Commerce &amp; SMEs</h3>
+            <p class="text-xs text-slate-500 mt-1">Integrated digital stack: Apps, CRM &amp; Marketing for scalable online growth.</p>
+            <div class="mt-4 text-xs font-semibold text-emerald-600 inline-flex items-center gap-1">
+              Ask AI for estimate <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </button>
+
+          <button onclick="openAIChatWithPrompt('We are an expanding corporate setting up a new 2,000 sq ft office in Kolkata. We need CCTV, Biometrics, Intercom, AC Control, Fire Safety setup, and workstations. Please prepare a single-contract One-Vendor OS estimate in INR with timeline.')" class="text-left bg-white rounded-2xl border border-slate-200 hover:border-indigo-500 hover:shadow-lg transition p-6">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center mb-3">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Expanding Corporates</h3>
+            <p class="text-xs text-slate-500 mt-1">New office build-outs: Security, AC, Fire Safety under a single contract.</p>
+            <div class="mt-4 text-xs font-semibold text-indigo-600 inline-flex items-center gap-1">
+              Ask AI for estimate <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Market Tailwinds: India DPIIT Startup Growth -->
+      <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Market Tailwinds</span>
+            <h2 class="text-2xl font-extrabold tracking-tight mt-1">India DPIIT Startup Growth</h2>
+          </div>
+          <p class="text-xs text-slate-300 max-w-md">
+            Cumulative DPIIT-recognised startups in India (Source: PIB / DPIIT). 52% operate outside metros across 770+ districts.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Dec 2023</div>
+            <div class="text-2xl font-extrabold text-white mt-1">1.17L</div>
+            <div class="mt-3 h-2 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-500 rounded-full" style="width: 45%"></div>
+            </div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Dec 2024</div>
+            <div class="text-2xl font-extrabold text-white mt-1">1.58L</div>
+            <div class="mt-3 h-2 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-400 rounded-full" style="width: 60%"></div>
+            </div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Dec 2025</div>
+            <div class="text-2xl font-extrabold text-white mt-1">2.07L</div>
+            <div class="mt-3 h-2 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full" style="width: 79%"></div>
+            </div>
+          </div>
+          <div class="bg-emerald-500/15 border border-emerald-400/30 rounded-2xl p-4">
+            <div class="text-xs text-emerald-300 font-semibold">Nov 2026</div>
+            <div class="text-2xl font-extrabold text-emerald-300 mt-1">2.62L+</div>
+            <div class="mt-3 h-2 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-6 text-xs text-slate-300">
+          <span class="flex items-center gap-1.5"><i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i> 55,200+ startups recognised in FY26 (+51.6% YoY)</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-blue-400"></i> 52% operating outside metros across 770+ districts</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 2: DOCUMENTATION & COMPLIANCE (#documentation) ==================== -->
+    <section id="page-documentation" class="page-view hidden space-y-8">
+      <div class="rounded-3xl bg-gradient-to-br from-amber-600 via-amber-700 to-navy-900 text-white p-6 sm:p-10 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-white/20">
+              <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Pillar 01
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Documentation &amp; Compliance</h1>
+            <p class="text-amber-50 text-sm sm:text-base">
+              Verified CAs &amp; Lawyers handling company formation, GST, MSME/Udyam, trademarks, and ongoing regulatory paperwork under one transparent fee.
+            </p>
+          </div>
+          <button onclick="openAIChatWithPrompt('I need help with Pillar 01 Documentation & Compliance: Pvt Ltd/LLP registration, GST, MSME/Udyam, and CA retainer. Suggest a tentative INR budget and timeline.')" class="bg-white text-navy-900 hover:bg-amber-50 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i> Ask AI about Compliance
+          </button>
+        </div>
+      </div>
+
+      <div id="grid-documentation" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== PAGE 3: SOFTTECH DIGITAL SERVICES (#softtech) ==================== -->
+    <section id="page-softtech" class="page-view hidden space-y-8">
+      <div class="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-700 to-navy-900 text-white p-6 sm:p-10 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-white/20">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i> Pillar 02
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">SoftTech Digital Services</h1>
+            <p class="text-blue-50 text-sm sm:text-base">
+              Custom responsive websites, tailored software &amp; CRM systems, Android/iOS e-commerce mobile applications, and scalable digital marketing campaigns.
+            </p>
+          </div>
+          <button onclick="openAIChatWithPrompt('I need help with Pillar 02 SoftTech Digital Services: Website development, CRM software, E-commerce mobile app, and Digital Marketing. Please provide an itemized INR budget and timeline.')" class="bg-white text-navy-900 hover:bg-blue-50 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i> Ask AI about SoftTech
+          </button>
+        </div>
+      </div>
+
+      <div id="grid-softtech" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: HARDTECH & INFRASTRUCTURE (#hardtech) ==================== -->
+    <section id="page-hardtech" class="page-view hidden space-y-8">
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-700 to-navy-900 text-white p-6 sm:p-10 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-white/20">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Pillar 03
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">HardTech &amp; Infrastructure</h1>
+            <p class="text-emerald-50 text-sm sm:text-base">
+              Complete IT hardware (laptops, desktops, workstations), office tech (CCTV, biometrics, intercoms, projectors, AC control), and facility build-out (lifts, AC servicing, fire safety).
+            </p>
+          </div>
+          <button onclick="openAIChatWithPrompt('We are setting up a physical office and need Pillar 03 HardTech & Infrastructure: workstations, CCTV, biometrics, intercom, AC control, and fire safety. Suggest an itemized INR budget and timeline.')" class="bg-white text-navy-900 hover:bg-emerald-50 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i> Ask AI about Office Setup
+          </button>
+        </div>
+      </div>
+
+      <div id="grid-hardtech" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== PAGE 5: SERVICE CATALOG (#catalog) ==================== -->
+    <section id="page-catalog" class="page-view hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-extrabold text-navy-900 tracking-tight">Service Catalog</h1>
+          <p class="text-sm text-slate-500 mt-1">Search and filter every service across Documentation, SoftTech, and HardTech.</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="catalog-search" oninput="renderCatalog()" type="text" placeholder="Search GST, CCTV, website, CRM..." class="w-full text-sm pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-blue-500 outline-none shadow-sm" />
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterCatalog('All')" data-filter="All" class="catalog-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white transition">All Services</button>
+        <button onclick="filterCatalog('Documentation')" data-filter="Documentation" class="catalog-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Pillar 01: Documentation</button>
+        <button onclick="filterCatalog('SoftTech')" data-filter="SoftTech" class="catalog-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Pillar 02: SoftTech</button>
+        <button onclick="filterCatalog('HardTech')" data-filter="HardTech" class="catalog-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Pillar 03: HardTech</button>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== PAGE 6: MY CUSTOM BUNDLE & CHECKOUT (#bundle) ==================== -->
+    <section id="page-bundle" class="page-view hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-extrabold text-navy-900 tracking-tight">My Custom Bundle &amp; Checkout</h1>
+          <p class="text-sm text-slate-500 mt-1">Review your unified single-contract package and lock in rapid fulfillment.</p>
+        </div>
+        <button onclick="clearBundle()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 transition">
+          Clear All Items
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Itemized List -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="bundle-page-list" class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100 overflow-hidden"></div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-500">Need help optimizing this bundle for your budget?</span>
+            <button onclick="openAIChatWithPrompt('Please review my business launch needs and suggest the most cost-effective One-Vendor OS bundle in INR with a clear timeline.')" class="text-xs font-bold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Ask AI Business Consultant
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Summary & Booking Form -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+          <div class="px-6 py-4 bg-navy-900 text-white">
+            <h2 class="font-bold text-base">One-Click Booking Summary</h2>
+            <p class="text-[11px] text-emerald-300">Single contract • 24/7 Account Manager assigned immediately</p>
+          </div>
+
+          <div id="bundle-checkout-panel" class="p-6 space-y-5">
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between text-slate-600">
+                <span>Selected Services</span>
+                <span id="bp-count" class="font-bold text-navy-900">0</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Tentative Fulfillment Window</span>
+                <span id="bp-time" class="font-bold text-blue-600">0 Weeks</span>
+              </div>
+              <div class="pt-3 border-t border-slate-200 flex justify-between items-center">
+                <span class="font-bold text-navy-900">Tentative Total Budget</span>
+                <span id="bp-total" class="text-2xl font-extrabold text-emerald-600">₹0</span>
+              </div>
+              <p class="text-[11px] text-slate-400">*Indicative INR estimates (Kolkata / Pan-India). Final quote confirmed after scoping call.</p>
+            </div>
+
+            <form id="bundle-booking-form" onsubmit="submitPageBooking(event)" class="space-y-3 pt-2 border-t border-slate-100">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Founder Name *</label>
+                <input required id="bp-name" type="text" placeholder="e.g., Arjun Sen" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blue-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Company Name (Optional)</label>
+                <input id="bp-company" type="text" placeholder="e.g., NovaKart Pvt Ltd" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blue-500 outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / Email *</label>
+                  <input required id="bp-contact" type="text" placeholder="+91 98301..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blue-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">City *</label>
+                  <input required id="bp-city" type="text" value="Kolkata" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blue-500 outline-none" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4"></i> Confirm One-Click Booking
+              </button>
+            </form>
+          </div>
+
+          <!-- Success Confirmation Ticket -->
+          <div id="bundle-booking-success" class="hidden p-7 text-center space-y-4">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-navy-900">Booking Confirmed!</h3>
+              <p class="text-xs text-slate-500 mt-1">Your One-Vendor OS ticket has been created.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-left space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Ticket ID</span>
+                <span id="bps-ticket" class="font-mono font-bold text-navy-900">ET-2026-8421</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Status</span>
+                <span class="font-bold text-emerald-600">24/7 Account Manager Assigned</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Client</span>
+                <span id="bps-client" class="font-semibold text-navy-900"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Tentative Total</span>
+                <span id="bps-total" class="font-bold text-navy-900"></span>
+              </div>
+            </div>
+            <button onclick="resetBookingView()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">
+              Book Another Bundle
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== STICKY FLOATING AI CHATBOT BUTTON ==================== -->
+  <button id="sticky-ai-btn" onclick="toggleAIChat()" class="fixed bottom-6 right-6 z-50 group flex items-center gap-2.5 bg-gradient-to-r from-navy-900 via-blue-700 to-blue-600 hover:from-blue-700 hover:to-emerald-600 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-blue-900/40 border border-white/20 transition-all duration-200 hover:scale-105">
+    <span class="relative flex h-3 w-3">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
+    </span>
+    <i data-lucide="sparkles" class="w-5 h-5 text-emerald-300"></i>
+    <span class="text-xs sm:text-sm font-bold tracking-tight">Ask AI • Budget &amp; Time</span>
+  </button>
+
+  <!-- ==================== FLOATING AI CHAT DRAWER ==================== -->
+  <div id="ai-chat-drawer" class="fixed bottom-24 right-4 sm:right-6 z-50 hidden flex-col max-w-md w-[92vw] h-[600px] max-h-[calc(100vh-120px)] bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden drawer-animate">
+    <!-- Drawer Header -->
+    <div class="px-4 py-3.5 bg-navy-900 text-white flex items-center justify-between border-b border-white/10 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center">
+          <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-navy-900 rounded-full"></span>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm leading-tight">AI Business Consultant</h3>
+          <p class="text-[10px] text-emerald-300">Gemini • INR Budget &amp; Timeline</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="goToBundleFromChat()" title="Go to Custom Bundle" class="p-1.5 rounded-lg hover:bg-white/10 text-emerald-300 transition">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        </button>
+        <button onclick="resetChat()" title="Clear chat" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleAIChat()" title="Minimize chat" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/80"></div>
+
+    <!-- Quick-Start Prompt Chips + Input -->
+    <div class="p-3 bg-white border-t border-slate-200 space-y-2 shrink-0">
+      <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+        <button onclick="sendQuickPrompt('Launch a Pvt Ltd startup with website & 5 laptops')" class="shrink-0 text-[10px] font-semibold px-2.5 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/70 transition">
+          Pvt Ltd + web &amp; 5 laptops
+        </button>
+        <button onclick="sendQuickPrompt('E-commerce app + GST + digital marketing')" class="shrink-0 text-[10px] font-semibold px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/70 transition">
+          E-com app + GST + marketing
+        </button>
+        <button onclick="sendQuickPrompt('New office CCTV, biometrics & fire safety')" class="shrink-0 text-[10px] font-semibold px-2.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 transition">
+          Office CCTV, biometrics &amp; fire
+        </button>
+      </div>
+      <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex items-center gap-2">
+        <input id="chat-input" type="text" autocomplete="off" placeholder="Describe your idea, team size, or office..." class="flex-1 text-xs sm:text-sm bg-slate-100 focus:bg-white border border-slate-200 focus:border-blue-500 rounded-xl px-3.5 py-2.5 outline-none transition" />
+        <button id="chat-send-btn" type="submit" class="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white p-2.5 rounded-xl shadow-md shadow-blue-600/20 transition shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden items-center gap-2 bg-navy-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-white/10">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Added to bundle</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <span>&copy; 2026 <strong>ET &amp; IT Pvt Ltd</strong> (Proposed) • etnit.in — One-Vendor OS</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="#home" class="hover:text-navy-900">Home</a>
+        <a href="#documentation" class="hover:text-navy-900">Documentation</a>
+        <a href="#softtech" class="hover:text-navy-900">SoftTech</a>
+        <a href="#hardtech" class="hover:text-navy-900">HardTech</a>
+        <a href="#catalog" class="hover:text-navy-900">Catalog</a>
+        <a href="#bundle" class="hover:text-navy-900">My Bundle</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    const SERVICES = [
+      // Pillar 01: Documentation & Compliance
+      { id: 'doc-inc', pillar: 'Documentation', name: 'Pvt Ltd / LLP Incorporation', price: 12000, weeks: 2, timeLabel: '10–14 days', desc: 'Complete MCA registration, DIN, DSC, PAN, TAN & Certificate of Incorporation.' },
+      { id: 'doc-gst', pillar: 'Documentation', name: 'GST & MSME/Udyam Registration', price: 4500, weeks: 1, timeLabel: '5–7 days', desc: 'GSTIN filing, Udyam certificate, and HSN/SAC code mapping.' },
+      { id: 'doc-ca', pillar: 'Documentation', name: 'CA & Lawyer Advisory Access', price: 15000, weeks: 1, timeLabel: '48 hrs onboarding', desc: 'Verified experts for legal structuring, contracts, and ongoing compliance.' },
+      { id: 'doc-tm', pillar: 'Documentation', name: 'Regulatory Paperwork & Trademark', price: 7500, weeks: 1, timeLabel: '3–5 days filing', desc: 'Ongoing technical filings, annual returns, and brand IP protection.' },
+
+      // Pillar 02: SoftTech Digital Services
+      { id: 'soft-web', pillar: 'SoftTech', name: 'Custom Website Development', price: 25000, weeks: 2, timeLabel: '2–3 weeks', desc: 'Responsive, SEO-ready business website with CMS and lead capture.' },
+      { id: 'soft-crm', pillar: 'SoftTech', name: 'Software & CRM Setup', price: 45000, weeks: 3, timeLabel: '3–4 weeks', desc: 'Tailored customer management, billing, and sales pipeline systems.' },
+      { id: 'soft-app', pillar: 'SoftTech', name: 'E-Commerce Mobile App (Android/iOS)', price: 120000, weeks: 6, timeLabel: '6–8 weeks', desc: 'Dedicated e-commerce mobile application with payments & inventory sync.' },
+      { id: 'soft-dm', pillar: 'SoftTech', name: 'Digital Marketing Launch', price: 20000, weeks: 1, timeLabel: '1 week launch', desc: 'Scalable online growth campaigns across Google, Meta & SEO.' },
+
+      // Pillar 03: HardTech & Infrastructure
+      { id: 'hard-it', pillar: 'HardTech', name: 'IT Hardware (Laptops, Desktops, Workstations)', price: 225000, weeks: 1, timeLabel: '5–7 days', desc: '5-seat business laptop/desktop bundle with routers & OS setup.' },
+      { id: 'hard-cctv', pillar: 'HardTech', name: 'Office Tech (CCTV, Biometrics, Intercom)', price: 55000, weeks: 1, timeLabel: '4–6 days', desc: 'HD surveillance cameras, biometric attendance & office intercoms.' },
+      { id: 'hard-ac', pillar: 'HardTech', name: 'Projectors & AC Control Setup', price: 65000, weeks: 2, timeLabel: '1–2 weeks', desc: 'Boardroom projector, smart thermostats, and centralized AC servicing.' },
+      { id: 'hard-fire', pillar: 'HardTech', name: 'Facility Build-Out (Lifts & Fire Safety)', price: 95000, weeks: 3, timeLabel: '2–4 weeks', desc: 'Fire extinguishers, alarms, lift servicing & safety compliance.' },
+    ];
+
+    const SYSTEM_INSTRUCTION = `You are the ET & IT One-Vendor OS AI Business Consultant for India. Your job is to interview entrepreneurs, founders, and corporate managers about their business idea, office size, and goals. Based on what they tell you, recommend a tailored, realistic bundle spanning ET & IT's 3 pillars: (1) Documentation & Compliance (Company registration, CA/Lawyer, GST, MSME/Udyam), (2) SoftTech (Website, CRM, Mobile App, Digital Marketing), and (3) HardTech & Infrastructure (Laptops/Desktops, CCTV, Biometrics, Intercom, Projectors, AC Control, Fire Safety/Facility Build-out). ALWAYS include a clear, itemized **Tentative Budget in INR (₹)** and a **Tentative Timeline (in days/weeks)** for each recommended item and the overall total. Keep estimates realistic for the Indian market (Kolkata / Pan-India). Format plans cleanly using a concise Markdown table so the user can review and book quickly.`;
+
+    const ROUTES = ['home', 'documentation', 'softtech', 'hardtech', 'catalog', 'bundle'];
+    let selectedBundleIds = new Set(['doc-inc', 'soft-web']);
+    let activeFilter = 'All';
+    let chatHistory = [];
+    let isGenerating = false;
+    let isChatOpen = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPillarPages();
+      renderCatalog();
+      updateBundleUI();
+      initWelcomeChat();
+      window.addEventListener('hashchange', handleRouteChange);
+      handleRouteChange();
+      lucide.createIcons();
+    });
+
+    function formatINR(num) {
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    // ==================== MULTIPAGE HASH ROUTING ====================
+    function handleRouteChange() {
+      const raw = (window.location.hash || '#home').replace('#', '').toLowerCase();
+      const route = ROUTES.includes(raw) ? raw : 'home';
+
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`page-${route}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(a => {
+        const active = a.dataset.route === route;
+        a.classList.toggle('nav-active', active);
+        a.classList.toggle('text-slate-300', !active);
+      });
+
+      document.querySelectorAll('.mnav-link').forEach(a => {
+        const active = a.dataset.route === route;
+        a.classList.toggle('nav-active', active);
+        a.classList.toggle('bg-navy-800/70', !active);
+        a.classList.toggle('text-slate-300', !active);
+      });
+
+      if (route === 'bundle') renderBundlePage();
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== SERVICE CARDS & GRIDS ====================
+    function serviceCardHTML(service) {
+      const added = selectedBundleIds.has(service.id);
+      const pillarColors = {
+        Documentation: 'bg-amber-100 text-amber-800',
+        SoftTech: 'bg-blue-100 text-blue-700',
+        HardTech: 'bg-emerald-100 text-emerald-700',
+      };
+      return `
+        <div class="bg-white rounded-2xl border ${added ? 'border-emerald-400 ring-1 ring-emerald-400/30' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${pillarColors[service.pillar]}">${service.pillar}</span>
+              <span class="text-xs font-medium text-slate-500 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${service.timeLabel}
+              </span>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">${service.name}</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${service.desc}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] uppercase text-slate-400 font-semibold">Starting at</div>
+              <div class="text-lg font-extrabold text-navy-900">${formatINR(service.price)}</div>
+            </div>
+            <button onclick="toggleService('${service.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${added ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200' : 'bg-navy-900 hover:bg-blue-600 text-white'}">
+              <i data-lucide="${added ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+              ${added ? 'In Bundle' : 'Add to Bundle'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPillarPages() {
+      document.getElementById('grid-documentation').innerHTML = SERVICES.filter(s => s.pillar === 'Documentation').map(serviceCardHTML).join('');
+      document.getElementById('grid-softtech').innerHTML = SERVICES.filter(s => s.pillar === 'SoftTech').map(serviceCardHTML).join('');
+      document.getElementById('grid-hardtech').innerHTML = SERVICES.filter(s => s.pillar === 'HardTech').map(serviceCardHTML).join('');
+    }
+
+    function filterCatalog(pillar) {
+      activeFilter = pillar;
+      document.querySelectorAll('.catalog-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === pillar;
+        btn.className = isActive
+          ? 'catalog-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white transition'
+          : 'catalog-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
+      const filtered = SERVICES.filter(s => {
+        const matchPillar = activeFilter === 'All' || s.pillar === activeFilter;
+        const matchQuery = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.pillar.toLowerCase().includes(q);
+        return matchPillar && matchQuery;
+      });
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = filtered.length
+        ? filtered.map(serviceCardHTML).join('')
+        : `<div class="col-span-full py-12 text-center text-sm text-slate-400 bg-white rounded-2xl border border-slate-200">No services match "${escapeHtml(q)}". Try clearing your search.</div>`;
+      lucide.createIcons();
+    }
+
+    function toggleService(id) {
+      const s = SERVICES.find(item => item.id === id);
+      if (selectedBundleIds.has(id)) {
+        selectedBundleIds.delete(id);
+        showToast(`Removed ${s.name}`);
+      } else {
+        selectedBundleIds.add(id);
+        showToast(`Added ${s.name} to bundle`);
+      }
+      updateBundleUI();
+      renderPillarPages();
+      renderCatalog();
+      renderBundlePage();
+    }
+
+    function clearBundle() {
+      selectedBundleIds.clear();
+      updateBundleUI();
+      renderPillarPages();
+      renderCatalog();
+      renderBundlePage();
+      showToast('Bundle cleared');
+    }
+
+    function getBundleTotals() {
+      const items = SERVICES.filter(s => selectedBundleIds.has(s.id));
+      const totalPrice = items.reduce((sum, s) => sum + s.price, 0);
+      const maxWeeks = items.length ? Math.max(...items.map(s => s.weeks)) : 0;
+      const totalWeeks = items.length > 2 ? maxWeeks + 1 : maxWeeks;
+      return { items, totalPrice, totalWeeks };
+    }
+
+    function updateBundleUI() {
+      const { items } = getBundleTotals();
+      document.getElementById('header-bundle-count').textContent = items.length;
+    }
+
+    function renderBundlePage() {
+      const { items, totalPrice, totalWeeks } = getBundleTotals();
+      const listEl = document.getElementById('bundle-page-list');
+      document.getElementById('bp-count').textContent = items.length;
+      document.getElementById('bp-time').textContent = totalWeeks === 0 ? '0 Weeks' : `${totalWeeks} Week${totalWeeks > 1 ? 's' : ''}`;
+      document.getElementById('bp-total').textContent = formatINR(totalPrice);
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-10 text-center space-y-3">
+            <p class="text-sm font-semibold text-slate-500">Your custom bundle is empty.</p>
+            <a href="#catalog" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-blue-600 transition">
+              Browse Service Catalog <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>`;
+      } else {
+        listEl.innerHTML = items.map(s => `
+          <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">${s.pillar}</span>
+              <h3 class="font-bold text-sm text-navy-900">${s.name}</h3>
+              <p class="text-xs text-slate-500">${s.timeLabel} • ${s.desc}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-extrabold text-sm text-navy-900">${formatINR(s.price)}</span>
+              <button onclick="toggleService('${s.id}')" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Remove item">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function submitPageBooking(e) {
+      e.preventDefault();
+      const { items, totalPrice } = getBundleTotals();
+      if (items.length === 0) {
+        showToast('Please add at least 1 service before booking.');
+        return;
+      }
+      const name = document.getElementById('bp-name').value.trim();
+      const company = document.getElementById('bp-company').value.trim();
+      const city = document.getElementById('bp-city').value.trim();
+      document.getElementById('bps-ticket').textContent = 'ET-2026-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('bps-client').textContent = company ? `${name} (${company}, ${city})` : `${name} (${city})`;
+      document.getElementById('bps-total').textContent = formatINR(totalPrice);
+      document.getElementById('bundle-checkout-panel').classList.add('hidden');
+      document.getElementById('bundle-booking-success').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function resetBookingView() {
+      document.getElementById('bundle-booking-success').classList.add('hidden');
+      document.getElementById('bundle-checkout-panel').classList.remove('hidden');
+      document.getElementById('bundle-booking-form').reset();
+    }
+
+    // ==================== STICKY FLOATING AI CHATBOT ====================
+    function toggleAIChat(forceOpen) {
+      const drawer = document.getElementById('ai-chat-drawer');
+      isChatOpen = typeof forceOpen === 'boolean' ? forceOpen : !isChatOpen;
+      drawer.classList.toggle('hidden', !isChatOpen);
+      drawer.classList.toggle('flex', isChatOpen);
+      if (isChatOpen) {
+        setTimeout(() => document.getElementById('chat-input')?.focus(), 100);
+      }
+      lucide.createIcons();
+    }
+
+    function openAIChatWithPrompt(promptText) {
+      toggleAIChat(true);
+      if (promptText) {
+        sendUserMessage(promptText);
+      }
+    }
+
+    function sendQuickPrompt(text) {
+      if (isGenerating) return;
+      sendUserMessage(text);
+    }
+
+    function goToBundleFromChat() {
+      toggleAIChat(false);
+      window.location.hash = '#bundle';
+    }
+
+    function initWelcomeChat() {
+      const container = document.getElementById('chat-messages');
+      container.innerHTML = '';
+      appendMessage('ai', `Hi! I'm your **ET & IT One-Vendor OS** AI Consultant. 👋\n\nTell me about your startup, e-commerce brand, or office setup, and I'll recommend a custom bundle across **Documentation**, **SoftTech**, and **HardTech** with an itemized **Tentative Budget (₹)** and **Tentative Timeline**.`);
+    }
+
+    function resetChat() {
+      chatHistory = [];
+      initWelcomeChat();
+      showToast('Started a fresh AI consultation');
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text || isGenerating) return;
+      input.value = '';
+      sendUserMessage(text);
+    }
+
+    function appendMessage(role, markdownText) {
+      const container = document.getElementById('chat-messages');
+      const wrapper = document.createElement('div');
+      wrapper.className = role === 'user' ? 'flex justify-end' : 'flex justify-start items-start gap-2';
+
+      if (role === 'user') {
+        wrapper.innerHTML = `
+          <div class="max-w-[85%] bg-navy-900 text-white text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl rounded-tr-sm shadow-sm leading-relaxed">
+            ${escapeHtml(markdownText)}
+          </div>
+        `;
+      } else {
+        wrapper.innerHTML = `
+          <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+          </div>
+          <div class="max-w-[88%] bg-white border border-slate-200/90 text-slate-800 text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm ai-prose">
+            ${marked.parse(markdownText)}
+          </div>
+        `;
+      }
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function showTypingIndicator() {
+      const container = document.getElementById('chat-messages');
+      const el = document.createElement('div');
+      el.id = 'ai-typing';
+      el.className = 'flex justify-start items-center gap-2';
+      el.innerHTML = `
+        <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-emerald-400 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+        </div>
+        <div class="bg-white border border-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500 typing-dot"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 typing-dot"></span>
+        </div>
+      `;
+      container.appendChild(el);
+      container.scrollTop = container.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('ai-typing');
+      if (el) el.remove();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    async function sendUserMessage(text) {
+      isGenerating = true;
+      document.getElementById('chat-send-btn').disabled = true;
+      appendMessage('user', text);
+      chatHistory.push({ role: 'user', parts: [{ text }] });
+      showTypingIndicator();
+
+      try {
+        const reply = await callGeminiWithRetry(chatHistory);
+        removeTypingIndicator();
+        appendMessage('ai', reply);
+        chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+      } catch (err) {
+        removeTypingIndicator();
+        const fallback = `Here is a **One-Vendor OS sample estimate** (Kolkata / Pan-India rates):\n\n| Pillar | Service | Budget (₹) | Timeline |\n| :--- | :--- | :--- | :--- |\n| **01. Docs** | Pvt Ltd + GST | ₹16,500 | 10–14 days |\n| **02. SoftTech** | Website + CRM | ₹70,000 | 3–4 weeks |\n| **03. HardTech** | Laptops + CCTV | ₹2,80,000 | 1–2 weeks |\n\n**Total:** ~₹3,66,500 • **4–5 weeks** (parallel execution). Click the bag icon above to review your **My Custom Bundle** page.`;
+        appendMessage('ai', fallback);
+      } finally {
+        isGenerating = false;
+        document.getElementById('chat-send-btn').disabled = false;
+      }
+    }
+
+    async function callGeminiWithRetry(contents, retries = 3, delay = 1000) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: contents,
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
+      };
+
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty response');
+          return text;
+        } catch (err) {
+          if (attempt === retries) throw err;
+          await new Promise(res => setTimeout(res, delay * Math.pow(2, attempt)));
+        }
+      }
+    }
+  </script>
+</body>
+</html>
